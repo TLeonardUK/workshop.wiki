@@ -40,10 +40,13 @@ For example the example texture asset above would likely be compressed into a BC
 
 When an asset is compiled it will be stored to a cache (normally on disk, but in theory could be on a network or elsewhere). The asset manager will always load the compiled form of the asset, and will only recompile it if the asset file (or any of its dependencies) have been modified.
 
-# virtual file system
+# Loader
+All asset types have a loader class which is derived from asset_loader. This class is responsible for parsing the yaml file, compiling it to its runtime format and writing it to disk.
 
+These loaders have to be registered to the asset manager before they can be used. Most of the loaders for rendering assets for example are registered in renderer::register_asset_loaders.
 
-# loader/importer
+# Importer
+Asset types can also create and register an optional "Importer" type derived from asset_importer. These classes are mainly used by the editor and are resonsible for "importing" an asset by taking its source file (png/fbx/etc) and generating all the needed yaml asset files needed to get it into the engine. Imports are not neccessarily one-to-one, you can for example have a "scene" importer that would create many texture/material/model assets from the data contained in its source file.
 
-
-# hot reloading
+# Hot Reloading
+When an asset is loaded the asset manager will watch its file for changes. If the asset type supports hot reloading (defined by its loader overriding and returning true for can_hot_reload) the asset manager will reload the asset, and at the end of the frame will halt the renderer, swap the new asset for the old one and then continue running.
