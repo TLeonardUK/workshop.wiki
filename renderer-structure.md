@@ -114,8 +114,6 @@ class rotate_component : public component
 public:
     float speed = 10.0f;
 
-public:
-
     BEGIN_REFLECT(rotate_component, "Rotate", component, reflect_class_flags::none)
         REFLECT_FIELD(speed, "Speed", "Speed of rotation in radians per second.")
     END_REFLECT()
@@ -124,7 +122,7 @@ public:
 class rotate_system : public system
 {
 public:
-    rotate_system::rotate_system(object_manager& manager)
+    rotate_system(object_manager& manager)
         : system(manager, "Rotate system")
     {
         // We want to modify the transform befor the transform_system runs so when
