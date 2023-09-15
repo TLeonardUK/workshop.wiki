@@ -11,5 +11,5 @@
 
 **Engine Architecture**
 - [Engine Structure](engine-structure)
-- [ECS System](renderer-structure)
+- [ECS System](ecs-structure)
 - [Renderer Structure](renderer-structure)
