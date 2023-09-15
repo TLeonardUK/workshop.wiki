@@ -7,7 +7,7 @@ A common style is good for everyone because consistency makes code easier to rea
 
 The document is divided into sections based on high-level C++ language features, with sub-sections to discuss more specific syntax and style issues. Statements marked  Required should always be adhered to. Statements marked  Recommended should be adhered to unless doing so would be detrimental to the code for some technical reason (i.e. beyond personal preference). Statements marked  Reason exist for some entries to clarify intent and explain contentious or non-obvious decisions.
 
-In common with many standards documents, e.g. ISO C++, all inline examples are provided for illustrative and informational purposes, and are not considered normative. This means that in any situation where an example appears to contradict the written standard or is otherwise ambiguous, the text of the standard always take precedence. Readers should bring up any issues with the Technical Director.
+In common with many standards documents, e.g. ISO C++, all inline examples are provided for illustrative and informational purposes, and are not considered normative
 
 ## Some choices are arbitrary, but still matter
 
@@ -15,7 +15,7 @@ Some of the style choices described in this document are motivated by safety or 
 
 ## Some things are not covered
 
-If you encounter something that is not covered you will need to use your best judgment; a safe approach is generally to do as the existing code does. For further clarification you can always bring it up with your Lead or Technical Director.
+If you encounter something that is not covered you will need to use your best judgment; a safe approach is generally to do as the existing code does. 
 
 # Compiler compatibility
 In an ideal world, specifying a language standard would mean that compliant code would work as expected with any compiler and on any platform that implements that standard. In some cases compilers may be behind the standard and in other cases the implementation may differ from the standard in a way that affects cross-platform portability. This section of the document attempts to deal with the practical implementations of this.
