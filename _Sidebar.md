@@ -11,6 +11,7 @@
 
 **Engine Architecture**
 - [Engine Structure](engine-structure)
-- [ECS System](ecs-structure)
-- [Renderer Structure](renderer-structure)
-- [Asset Structure](asset-structure)
+- [Virtual File System](virtual-file-system-structure)
+- [Entity Component System](ecs-structure)
+- [Renderer](renderer-structure)
+- [Assets](asset-structure)
