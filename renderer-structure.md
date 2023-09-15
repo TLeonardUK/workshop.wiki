@@ -90,4 +90,72 @@ The object_manager only updates systems that have been registered to it. Registr
 
 All the core "game framework" systems are registered in default_systems.cpp.
 
+## Reflection
+
+To allow modifiying components in the editor and easy serialization, a simple reflection system is supported. This is expected to be supported by all components. Failure to support it will result in incorrect serialization and inability to modify it in the editor.
+
+This is a simple example of what you would put at the end of a "camera_component" class if you wanted to expose an fov field.
+
+```
+BEGIN_REFLECT(camera_component, "Camera", component, reflect_class_flags::none)
+    REFLECT_FIELD(fov, "Field Of View", "Field of view of the camera in degrees.")
+END_REFLECT()
+```
+
+For more information on all the reflection commands available please see reflect.h
+
 ## Example
+
+Say we want to create a new component that makes an object rotate at a given speed each frame.
+
+```cpp
+class rotate_component : public component
+{
+public:
+    float speed = 10.0f;
+
+public:
+
+    BEGIN_REFLECT(rotate_component, "Rotate", component, reflect_class_flags::none)
+        REFLECT_FIELD(speed, "Speed", "Speed of rotation in radians per second.")
+    END_REFLECT()
+};
+
+class rotate_system : public system
+{
+public:
+    rotate_system::rotate_system(object_manager& manager)
+        : system(manager, "Rotate system")
+    {
+        // We want to modify the transform befor the transform_system runs so when
+        // it runs it has the rotated transform.
+        add_successor<transform_system>();
+    }
+
+   virtual void step(const frame_time& time) override
+   {    
+        transform_system& transform_sys = m_manager.get_system<transform_system>();
+        
+        component_filter<rotate_component, const transform_component> filter(m_manager);        
+        for (size_t i = 0; i < filter.size(); i++)
+        {
+            object handle = filter.get_object(i);
+            const transform_component* transform = filter.get_component<transform_component>(i);
+            rotate_component* comp = filter.get_component<rotate_component>(i);
+            
+            transform_sys.set_local_rotation(
+                handle, 
+                transform->local_location,
+                transform->local_rotation * quat::angle_axis(comp->speed * time.delta_seconds, vector3::up),
+                transform->local_scale
+            );
+        }
+   }
+};
+
+void some_function(object_manager& obj_manager)
+{
+    object handle = obj_manager.create_object("Rotating Object");
+    obj_manager.add_component<rotate_component>(handle);
+};
+```
