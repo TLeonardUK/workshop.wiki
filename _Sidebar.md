@@ -8,8 +8,6 @@
 **Architecture**
 - [Code Structure](code-structure)
 - [Build Configurations](build-configurations)
-
-**Engine Architecture**
 - [Engine Structure](engine-structure)
 - [Virtual File System](virtual-file-system-structure)
 - [Entity Component System](ecs-structure)
