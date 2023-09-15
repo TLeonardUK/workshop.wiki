@@ -4,7 +4,7 @@
 All assets that are loaded from disk (or elsewhere) are handled by the asset system. The code for this is all inside workshop.assets.
 
 ## asset_ptr's
-References to assets are declared within the codebase using the asset_ptr<type> template. The type is the actual asset type that its referencing, eg. asset_ptr<texture>, asset_ptr<model>, etc.
+References to assets are declared within the codebase using the asset_ptr<type> template. The type is the actual asset type that its referencing.
 
 The asset_ptr's share similar semantics to smart pointers. They have various functions that can be used to check if the asset is loaded yet, if the pointer is valid, etc. If you attempt to deference an asset_ptr that is still loading it will block until the load completes.
 
